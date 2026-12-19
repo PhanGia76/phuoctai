@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phúc Đức – Tạo phước đức, chuyển hóa vận mệnh | Cộng đồng Phan Gia</title>
-<meta name="description" content="Công thức Phúc Đức 7 bước: Biết – Gieo – Hành – Gặt; 8 cách cho đi; gieo 5 hạt phước Hiếu – Lễ – Nghĩa – Trao – Nguồn; 7 Chữ Vàng Khỏe – Đức – Tài – Tình – Tiền – Tu – An và ghi Sổ Gieo Phước mỗi ngày. Cộng đồng Phan Gia.">
+<meta name="description" content="Công thức Phúc Đức 7 bước: Biết – Gieo – Hành – Gặt; 10 cách cho đi; gieo 5 hạt phước Hiếu – Lễ – Nghĩa – Trao – Nguồn; 7 Chữ Vàng Khỏe – Đức – Tài – Tình – Tiền – Tu – An và ghi Sổ Gieo Phước mỗi ngày. Cộng đồng Phan Gia.">
 <meta property="og:title" content="Phúc Đức – Tạo phước đức, chuyển hóa vận mệnh">
 <meta property="og:description" content="7 bước PHÚC ĐỨC · 7 Chữ Vàng Khỏe – Đức – Tài – Tình – Tiền – Tu – An · 5 hạt phước · Sổ Gieo Phước mỗi ngày. Đức năng thắng số — Tu là cải vận.">
 <meta property="og:type" content="website">
@@ -390,9 +390,26 @@ section.alt { background: var(--surface-alt); }
   border: 1px solid rgba(230,201,125,.45);
 }
 .nho b { color: #F5DF9D; margin-right: 6px; }
-.tam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
-@media (max-width: 900px) { .tam { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tam { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+@media (max-width: 1020px) { .tam { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 500px) { .tam { grid-template-columns: minmax(0, 1fr); } }
+.muoi-sec { margin-top: 32px; display: grid; gap: 14px; }
+.muoi-hd { text-align: center; display: grid; gap: 6px; }
+.muoi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 980px) { .muoi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .muoi { grid-template-columns: minmax(0, 1fr); } }
+.muoi article {
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+  border-radius: 16px; padding: 15px; display: grid; gap: 6px; align-content: start; box-shadow: var(--shadow);
+}
+.muoi .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.muoi .m-so {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--emerald-soft); color: var(--emerald);
+  border: 1px solid var(--gold); font: 700 13px/1 var(--f-serif); display: grid; place-items: center;
+}
+.muoi .m-han { font-size: 15px; color: var(--gold); font-weight: 600; }
+.muoi h4 { margin: 0; font: 700 16px/1.25 var(--f-serif); color: var(--emerald); }
+.muoi p { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
 .cach {
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
 }
@@ -540,6 +557,21 @@ label.f { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: var
 .cham output { font-weight: 700; text-align: right; color: var(--ink); }
 .cham .tb { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 14px; }
 .cham .tb b { color: var(--emerald); font-size: 17px; }
+
+
+.bo-thi-ref {
+  margin-top: 22px; background: var(--surface); border: 1px solid var(--gold);
+  border-radius: 18px; padding: 18px; display: grid; grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px; align-items: center; box-shadow: var(--shadow);
+}
+.bo-thi-ref img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.bo-thi-ref .ref-bd { display: grid; gap: 8px; }
+.bo-thi-ref .ref-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.bo-thi-ref .ref-tags span {
+  font-size: 12px; font-weight: 600; background: var(--gold-soft); color: var(--emerald);
+  border: 1px solid var(--gold); border-radius: 999px; padding: 3px 10px;
+}
+@media (max-width: 680px) { .bo-thi-ref { grid-template-columns: minmax(0, 1fr); } }
 
 /* Quiz */
 .q {
@@ -800,7 +832,7 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
       <nav class="jump" aria-label="Đi tới phần">
         <a href="#cong-thuc">Công thức</a>
         <a href="#ap-dung">Áp dụng</a>
-        <a href="#tam-cach">8 cách</a>
+        <a href="#tam-cach">10 cách</a>
         <a href="#nam-hat">5 hạt</a>
         <a href="#so" class="cta">Ghi sổ hôm nay</a>
       </nav>
@@ -978,12 +1010,20 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
   <div class="wrap">
     <div class="sec-hd">
       <p class="eyebrow">Bước 4 · C – Cho đi</p>
-      <h2>8 cách cho đi để tạo phước đức</h2>
+      <h2>10 cách cho đi để tạo phước đức</h2>
       <p class="lead">Cho đi không chỉ là tiền. Mình cho đi bằng thân, bằng tâm, bằng trí, bằng lời nói, ý nghĩ, việc làm, chữ tín và sự trao truyền.</p>
     </div>
-    <p class="nho"><b>Câu nhớ:</b> Thân – Tâm – Trí · Khẩu – Ý – Hành · Tín – Truyền</p>
+    <p class="nho"><b>Câu nhớ:</b> Thân – Tâm – Trí – Nhãn – Khẩu – Ý – Hành – Tín – Truyền – Tài</p>
     <div class="tam" id="tam"></div>
-    <div class="bung"><button class="btn vien" type="button" id="moHet">Mở cả 8 cách</button></div>
+    <div class="bo-thi-ref">
+      <img src="10-cach-bo-thi.jpg" alt="Infographic tham chiếu 10 cách cho đi / bố thí">
+      <div class="ref-bd">
+        <h4>Khung 10 cách cho đi thống nhất</h4>
+        <p>Gộp gọn thành 10 mục trong cùng một lưới: <b>Thân – Tâm – Trí – Nhãn – Khẩu – Ý – Hành – Tín – Truyền – Tài</b>, giữ nguyên cách mở rộng từng mục khi bấm xem.</p>
+        <p class="ghi-chu"><b>Nguyên tắc vàng:</b> Cho xong thì quên · Không ghi công · Không chờ ơn.</p>
+      </div>
+    </div>
+    <div class="bung"><button class="btn vien" type="button" id="moHet">Mở cả 10 cách</button></div>
   </div>
 </section>
 
@@ -1117,31 +1157,35 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
     if (savedTheme) root.setAttribute('data-theme', savedTheme);
   } catch(e){}
 
-  /* ---------- 8 cách cho đi ---------- */
+  /* ---------- 10 cách cho đi ---------- */
   var TAM = [
-    ['THÂN','身','Quay về chính mình để thức tỉnh',[
-      '<b>Gieo phước Hiếu:</b> biếu tặng tiền, tặng quà, chăm sóc cha mẹ, tứ thân phụ mẫu.',
+    ['THÂN','身','Quay về chính mình để thức tỉnh & phụng sự',[
+      '<b>Gieo phước Hiếu:</b> biếu tặng tiền, quà, chăm sóc cha mẹ, tứ thân phụ mẫu.',
       '<b>Gieo phước Lễ:</b> biếu tặng tiền, tài sản, dành thời gian công sức phụng sự nơi giúp đỡ được nhiều người như Tam Bảo, các tổ chức nhân đạo.',
       '<b>Gieo phước Nghĩa:</b> biếu tiền tặng quà, tri ân những ân nhân đã giúp đỡ mình – người thầy, người sếp, người giúp bạn thành công.']],
-    ['TÂM','心','Khởi tâm yêu thương',[
+    ['TÂM','心','Khởi tâm yêu thương & bao dung',[
       'Yêu thương chính mình mỗi ngày, nghĩ về những điều tốt đẹp cho bản thân.',
       'Yêu thương người khác như chính mình: cha mẹ, bạn đời, con cái, bạn bè, đồng nghiệp… Làm vì Lợi mình, Lợi người khác và Lợi Cộng đồng.',
       'Mở rộng tình thương tới người không quen, người yếu thế, cả người mình không thích – nghĩ điều tốt đẹp muốn giúp họ.']],
-    ['TRÍ','智','Hiểu mọi thứ đến từ đâu',[
+    ['TRÍ','智','Hiểu nhân quả & chia sẻ tri thức',[
       'Gieo trong quá khứ thì gặt quả hiện tại. Gieo hiện tại thì gặt quả tương lai.',
       'Mọi điều tốt đẹp mình đang có đều đến từ phước báu mình đã tạo.',
-      'Thấu hiểu luật Nhân Quả và tính Không (mọi thứ không tự có, đều do nhân duyên tạo thành).']],
+      'Thấu hiểu luật Nhân Quả, tính Không và hướng dẫn lại điều hay cho người khác.']],
+    ['NHÃN','眼','Ánh mắt ấm áp & nụ cười tươi',[
+      'Nhìn người khác bằng thiện cảm, tôn trọng, không phán xét vội vàng.',
+      'Mỉm cười chào hỏi, làm dịu không khí căng thẳng quanh mình.',
+      'Quan sát kịp thời để che chở, nâng đỡ người đang gặp khó khăn.']],
     ['KHẨU','口','Lời nói thiện lành và đạo đức',[
       'Nói lời biết ơn chân thành với ân tình người khác đã dành cho mình.',
       'Nói lời chân thật, tử tế, ghi nhận và trân trọng người khác.',
-      'Nói lời có ý nghĩa, mong giúp người khác tốt hơn.']],
+      'Nói lời có ý nghĩa, động viên, mong giúp người khác tốt hơn.']],
     ['Ý','意','Suy nghĩ và động cơ tốt',[
       'Khởi suy nghĩ tốt đẹp mỗi ngày.',
       'Khởi ý định tốt đẹp mỗi ngày.',
       'Làm việc gì cũng khởi ý mang lợi ích cho bản thân, người khác và cộng đồng.']],
-    ['HÀNH','行','Song hành trí thiện',[
+    ['HÀNH','行','Song hành trí thiện & việc nhỏ',[
       'Gieo phước Hiếu, Lễ, Nghĩa mỗi ngày.',
-      'Đọc bài khấn hóa giải mỗi ngày.',
+      'Đọc bài khấn hóa giải, làm việc phụ giúp thực tế (nhường chỗ, hỗ trợ).',
       'Lập kế hoạch công việc và hoàn thành đúng tiến độ đề ra.']],
     ['TÍN','信','Cam kết, kỷ luật và kiên trì',[
       'Hoàn thành những việc đã hứa với bản thân và với người khác.',
@@ -1150,7 +1194,11 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
     ['TRUYỀN','傳','Truyền thừa tiếp nối',[
       'Để lại di sản: viết sách, clip chia sẻ, công trình…',
       'Trao truyền điều tốt đẹp cho thế hệ sau.',
-      'Chia sẻ, lan tỏa điều tốt đẹp mỗi ngày.']]
+      'Chia sẻ, lan tỏa điều tốt đẹp mỗi ngày.']],
+    ['TÀI','財','Cho vật chất & sự an tâm trân trọng',[
+      'Cho đi bằng tài lực tùy tâm hoan hỉ, không nặng nhiều hay ít.',
+      'Trấn an, bảo vệ sự an tâm cho người yếu thế lúc hoạn nạn (vô úy).',
+      'Cho xong thì quên, không ghi công, không chờ ơn đáp trả.']]
   ];
   $('tam').innerHTML = TAM.map(function(c, i){
     return '<details class="cach"><summary><span class="so">' + (i + 1) + '</span>' +
@@ -1162,7 +1210,7 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
   $('moHet').addEventListener('click', function(){
     moHet = !moHet;
     document.querySelectorAll('.cach').forEach(function(d){ d.open = moHet; });
-    this.textContent = moHet ? 'Thu gọn cả 8 cách' : 'Mở cả 8 cách';
+    this.textContent = moHet ? 'Thu gọn cả 10 cách' : 'Mở cả 10 cách';
   });
 
   /* ---------- 5 hạt phước ---------- */
@@ -1211,7 +1259,7 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
      tra:'Chu kỳ 9 năm · Nợ phải trả · Cung pháp lý 4', cu:['#ap-dung','Xem nhịp mỗi ngày']},
     {ch:'C', ten:'Cho đi', gd:'GIEO', hn:'Cho đi không chỉ là tiền.',
      lam:['Chọn 2 cách cho đi hợp Kho phước và hành Dụng thần làm “cách chủ lực”.','Mỗi ngày cho đi ít nhất 1 việc, không mong đáp trả.'],
-     tra:'Kho phước · Hành Dụng thần', cu:['#tam-cach','Xem 8 cách cho đi']},
+     tra:'Kho phước · Hành Dụng thần', cu:['#tam-cach','Xem 10 cách cho đi']},
     {ch:'Đ', ten:'Đền ơn & Đạo đức', gd:'HÀNH', hn:'Đạo đức là gốc bền vững; giá trị tạo ra sinh tài lộc.',
      lam:['Giờ vàng 8:00 – 11:30: làm việc tạo giá trị lớn nhất, tắt thông báo.','Đền đáp ân nhân, giữ chữ Tín: hứa ít, làm đủ, không trì hoãn.'],
      tra:'Bộ số Tổng Tài · Thực Thương · Quan Lộc'},
@@ -1240,7 +1288,7 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
     ['H','gd-biet','Lập 3 lá số Tử Vi, Bát Tự, Bản đồ Phan Gia; ghi 3 điểm mạnh, 3 điểm cần tu, Dụng thần.'],
     ['Ú','gd-gieo','Đánh dấu trên lịch: tháng thuận, tháng cần thận trọng; ngày số 1, 5, 8 và 7, 9.'],
     ['Ú','gd-gieo','Lập Danh sách Ơn – Nợ: 10 người có ơn, 10 việc mình còn nợ.'],
-    ['C','gd-gieo','Chọn 2 cách cho đi chủ lực trong <a href="#tam-cach">8 cách</a>, hợp Kho phước và hành Dụng thần.'],
+    ['C','gd-gieo','Chọn 2 cách cho đi chủ lực trong <a href="#tam-cach">10 cách</a>, hợp Kho phước và hành Dụng thần.'],
     ['Đ','gd-hanh','Chọn khung giờ vàng mỗi ngày (gợi ý 8:00 – 11:30) và báo cho người thân biết.']
   ];
   var kd = [];
