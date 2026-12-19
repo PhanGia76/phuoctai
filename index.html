@@ -237,12 +237,13 @@ section.alt { background: var(--surface-alt); }
 .ctf small { display: block; margin-top: 10px; color: var(--ink-2); font-size: 13.5px; max-width: 68ch; margin-inline: auto; }
 
 .giai4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
-@media (max-width: 720px) { .giai4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 980px) { .giai4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .giai4 { grid-template-columns: minmax(0, 1fr); } }
 .giai4 div {
-  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--g);
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold);
   border-radius: 14px; padding: 14px 16px;
 }
-.giai4 b { display: block; font: 700 17px/1.2 var(--f-serif); color: var(--g); margin-bottom: 4px; }
+.giai4 b { display: block; font: 700 17px/1.2 var(--f-serif); color: var(--emerald); margin-bottom: 4px; }
 .giai4 span { font-size: 13.5px; color: var(--ink-2); }
 
 /* Bento Grid 7 Bước */
@@ -877,11 +878,14 @@ footer .loi { font: 700 19px/1.4 var(--f-serif); color: var(--emerald); margin-b
       <p class="pt">PHÚC ĐỨC = ( <span>Mục tiêu rõ</span> <i>+</i> <span>Kho phước kích hoạt</span> <i>−</i> <span>Nợ phải trả</span> ) <i>×</i> <span>Gieo đều mỗi ngày</span></p>
       <small>Gốc công thức Phan Gia: Kết quả viên mãn = Kho phước + Mục tiêu + Đức hạnh. Vá Nợ trước để phước không rò; gieo đều để quả nhân lên. Đây là công thức hình ảnh để dễ nhớ, dễ làm, không phải phép tính.</small>
     </div>
-    <div class="giai4">
-      <div class="gd-biet"><b>BIẾT</b><span>Bước 1 – 2: biết mình muốn gì, mình là ai, điểm mạnh và điểm cần tu.</span></div>
-      <div class="gd-gieo"><b>GIEO</b><span>Bước 3 – 4: chọn thời, vá nợ, sám hối, rồi cho đi đúng cách.</span></div>
-      <div class="gd-hanh"><b>HÀNH</b><span>Bước 5 – 6: đền ơn, giữ đạo đức, ứng dụng 7 hạt phước mỗi ngày.</span></div>
-      <div class="gd-gat"><b>GẶT</b><span>Bước 7: ghi sổ, tự chấm 7 Chữ Vàng, chuyển hóa và gieo tiếp.</span></div>
+    <div class="giai4" aria-label="7 Chữ Vàng">
+      <div><b>KHỎE</b><span>Khỏe thân – an tâm, năng lượng tích cực để sống vui.</span></div>
+      <div><b>ĐỨC</b><span>Gốc rễ bền vững: đạo đức, chữ Tín, tử tế và biết ơn.</span></div>
+      <div><b>TÀI</b><span>Năng lực, trí tuệ và khả năng giúp người cùng phát triển.</span></div>
+      <div><b>TÌNH</b><span>Quan hệ chất lượng với gia đình, đội nhóm và cộng đồng.</span></div>
+      <div><b>TIỀN</b><span>Đến từ nhân quả &amp; phước báu; là công cụ phụng sự.</span></div>
+      <div><b>TU</b><span>Tạo phước, khai mở trí tuệ, tu dưỡng thân tâm mỗi ngày.</span></div>
+      <div><b>AN</b><span>Bình an, an nhiên và tự do tự tại từ bên trong tâm.</span></div>
     </div>
     <div class="buoc" id="buoc"></div>
     <p class="ban-do"><b>Ba nguyên tắc vàng:</b> đi đủ 7 bước theo thứ tự (vá nợ trước khi cho đi lớn) · hạt nhỏ mà đều · tùy tâm hoan hỉ khởi, không mong cầu.</p>
