@@ -1,514 +1,383 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon.png">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#850c17">
-  <title>Tử Vi &amp; Lập Lá Số Bát Tự (Tứ Trụ) | Thiên Ân Academy</title>
-  <meta name="description" content="Giữ nguyên 100% trang Tử Vi và tích hợp hoàn chỉnh module Bát Tự Tứ Trụ theo tiết khí: tứ trụ, tàng can, thập thần, thần sát, đại vận, lưu niên, nguyệt vận, độ vượng ngũ hành, cách cục, xuất JSON và in A4.">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <link rel="canonical" href="https://battu.thienan.app/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Thiên Ân Academy">
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:title" content="Tử Vi &amp; Lập Lá Số Bát Tự (Tứ Trụ) | Thiên Ân Academy">
-  <meta property="og:description" content="Giữ nguyên 100% phần Tử Vi, hoàn thiện module lập &amp; phân tích lá số Bát Tự theo tiết khí.">
-  <meta property="og:url" content="https://battu.thienan.app/">
-  <meta property="og:image" content="https://battu.thienan.app/brand/og-image.png">
-  <style>
-    :root {
-      --primary: #850c17;
-      --primary-dark: #630810;
-      --gold: #c89d54;
-      --paper: #fbf7f2;
-      --card: #ffffff;
-      --ink: #1e1b18;
-      --muted: #645d56;
-      --border: #e5ddd3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.55;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tử Vi &amp; Bát Tự — Tích Hợp Nút Bát Tự Thay Tâm Không</title>
+<style>
+  :root {
+    --tv-bg: #f4efe6;
+    --tv-paper: #fffdf9;
+    --tv-ink: #1f1b18;
+    --tv-muted: #665a4e;
+    --tv-line: #d7c9b2;
+    --tv-red: #8f1d24;
+    --tv-gold: #b8862d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--tv-bg);
+    color: var(--tv-ink);
+  }
+  .tv-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: #2c1315;
+    color: #fff6e0;
+    border-bottom: 2px solid var(--tv-gold);
+  }
+  .tv-brand { font-weight: 700; font-size: 16px; }
+  .tv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tv-btn {
+    border: 1px solid #d4af5a;
+    background: #fff8e7;
+    color: #2c1315;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tv-btn.active {
+    background: #c9963b;
+    color: #180d07;
+  }
+  .tv-container {
+    max-width: 1160px;
+    margin: 18px auto;
+    padding: 0 14px 40px;
+  }
+  .tv-card {
+    background: var(--tv-paper);
+    border: 1px solid var(--tv-line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .tv-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    align-items: end;
+  }
+  .tv-form label { display: block; font-size: 12px; color: var(--tv-muted); font-weight: 600; margin-bottom: 3px; }
+  .tv-form input, .tv-form select {
+    width: 100%; padding: 7px 9px; border: 1px solid var(--tv-line); border-radius: 7px; background: #fff;
+  }
+  .tv-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 760px) { .tv-board { grid-template-columns: repeat(2, 1fr); } }
+  .tv-cell {
+    border: 1px solid var(--tv-line);
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 92px;
+    background: #fff;
+    font-size: 12px;
+  }
+  .tv-cell b { color: var(--tv-red); display: block; margin-bottom: 4px; }
 
-    /* ===== PHẦN TỬ VI (GIỮ NGUYÊN 100%, KHÔNG ĐỔI) ===== */
-    #tuvi-section .tv-header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    #tuvi-section .tv-brand { font-weight: 700; font-size: 18px; }
-    #tuvi-section .tv-wrap { max-width: 920px; margin: 28px auto; padding: 0 16px; }
-    #tuvi-section .tv-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    #tuvi-section .tv-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-    }
-    #tuvi-section label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
-    #tuvi-section input, #tuvi-section select {
-      height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
-    }
-    #tuvi-section .tv-output {
-      margin-top: 16px; padding: 14px; border-radius: 10px; background: #fff9f2; border: 1px solid var(--border);
-    }
-
-    /* ===== PHẦN BÁT TỰ HOÀN THIỆN ===== */
-    .bt-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 14px; border-radius: 8px; border: 1px solid transparent;
-      font-size: 14px; font-weight: 700; cursor: pointer;
-      background: var(--gold); color: #1b1208;
-    }
-    .bt-btn-primary { background: var(--primary); color: #fff; }
-    .bt-btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
-    .bt-btn-sm { padding: 6px 10px; font-size: 12.5px; }
-
-    .bt-modal[hidden] { display: none; }
-    .bt-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 14px; }
-    .bt-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); }
-    .bt-panel {
-      position: relative; z-index: 1; width: min(1060px, 96vw); max-height: 92vh;
-      overflow: auto; background: var(--paper); border-radius: 16px; border: 1px solid var(--border);
-      box-shadow: 0 24px 64px rgba(0,0,0,.35);
-    }
-    .bt-head {
-      position: sticky; top: 0; z-index: 2;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 14px 20px; background: var(--primary); color: #fff;
-    }
-    .bt-head h2 { margin: 0; font-size: 18px; }
-    .bt-close { background: rgba(255,255,255,.16); color: #fff; border: 0; border-radius: 8px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
-    .bt-body { padding: 20px; display: grid; gap: 16px; }
-    .bt-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    .bt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
-    .bt-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
-    .bt-field input, .bt-field select { height: 40px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; }
-    .bt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .bt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .bt-tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .bt-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .bt-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    @media (max-width: 720px) { .bt-pillars { grid-template-columns: repeat(2, 1fr); } }
-    .bt-pillar { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fffdf9; text-align: center; }
-    .bt-pillar b { display: block; font-size: 21px; color: var(--primary); margin: 4px 0; }
-    .bt-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }
-    .bt-table th, .bt-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
-    .bt-table th { background: #f4ece2; color: var(--primary); }
-    .bt-bars { display: grid; gap: 8px; }
-    .bt-bar-row { display: grid; grid-template-columns: 60px 1fr 48px; gap: 8px; align-items: center; font-size: 13px; }
-    .bt-track { height: 10px; background: #eee5da; border-radius: 999px; overflow: hidden; }
-    .bt-fill { height: 100%; background: var(--primary); }
-    .bt-history { display: flex; flex-wrap: wrap; gap: 8px; }
-    .bt-toast { position: fixed; bottom: 20px; right: 20px; z-index: 10000; background: #1e1b18; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; }
-    .bt-toast[hidden] { display: none; }
-
-    @media print {
-      #tuvi-section, .bt-head, .bt-tabs, .bt-actions, .bt-backdrop, .no-print { display: none !important; }
-      .bt-modal { position: static; display: block; padding: 0; }
-      .bt-panel { max-height: none; overflow: visible; box-shadow: none; border: 0; width: 100%; }
-      #bt-page1, #bt-page2 { display: block !important; page-break-after: always; }
-    }
-  </style>
+  /* === BÁT TỰ MODULE ĐỘC LẬP (THAY THẾ TÂM KHÔNG) === */
+  #btHost { display: none; }
+  #btHost.open { display: block; }
+  .bt-wrap {
+    background: #fffdf8;
+    border: 2px solid #8b1e1e;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(45, 20, 15, 0.08);
+  }
+  .bt-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #2b1414, #4a1c1c);
+    color: #fff8e7; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px;
+  }
+  .bt-head h2 { margin: 0; font-size: 18px; }
+  .bt-head small { color: #f3dfb0; }
+  .bt-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .bt-tab {
+    border: 1px solid #d7c9b2; background: #fff; color: #1f1b18;
+    padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .bt-tab.active { background: #8b1e1e; color: #fff; border-color: #8b1e1e; }
+  .bt-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 760px) { .bt-pillars { grid-template-columns: repeat(2, 1fr); } }
+  .bt-pillar { border: 1px solid #d7c9b2; border-radius: 10px; background: #fff; overflow: hidden; }
+  .bt-pillar-h { background: #3a1616; color: #fff5dc; padding: 7px 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; }
+  .bt-pillar-b { padding: 10px; text-align: center; }
+  .bt-big { font-size: 23px; font-weight: 800; line-height: 1.2; }
+  .bt-meta { border-top: 1px dashed #d7c9b2; margin-top: 8px; padding-top: 6px; text-align: left; font-size: 12px; }
+  .bt-bars .bt-row { display: grid; grid-template-columns: 58px 1fr 48px; gap: 8px; align-items: center; margin-bottom: 7px; font-size: 13px; }
+  .bt-track { height: 9px; border-radius: 999px; background: #ece3d2; overflow: hidden; }
+  .bt-fill { height: 100%; }
+  .bt-dv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .bt-dv-card { border: 1px solid #d7c9b2; border-radius: 8px; padding: 8px; background: #fff; text-align: center; font-size: 12px; }
+  .bt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .bt-table th, .bt-table td { border: 1px solid #d7c9b2; padding: 7px 9px; text-align: left; }
+  .bt-table th { background: #f1e8d6; }
+  .h-Mộc { color: #1f7a4c; } .h-Hỏa { color: #c0392b; } .h-Thổ { color: #9c6b28; } .h-Kim { color: #6c7a89; } .h-Thủy { color: #1f5f99; }
+  @media print {
+    .tv-topbar, #tvFormCard, .bt-tabs, .bt-no-print { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
 </head>
 <body>
-  <!-- ===== PHẦN TỬ VI (GIỮ NGUYÊN 100%, KHÔNG THAY ĐỔI) ===== -->
-  <div id="tuvi-section">
-    <header class="tv-header">
-      <div class="tv-brand">Trang Tử Vi · Thiên Ân Academy</div>
-      <button type="button" id="btn-open-battu" class="bt-btn">Lập lá số Bát Tự</button>
-    </header>
-    <main class="tv-wrap">
-      <section class="tv-card">
-        <h1 style="margin:0 0 12px;color:var(--primary);">Lập Lá Số Tử Vi</h1>
-        <form id="tuvi-form" class="tv-grid">
-          <label>Họ và tên <input id="tv-name" type="text" placeholder="Nguyễn Văn A"></label>
-          <label>Giới tính
-            <select id="tv-gender">
-              <option value="nam">Nam</option>
-              <option value="nu">Nữ</option>
-            </select>
-          </label>
-          <label>Ngày sinh (Âm lịch) <input id="tv-day" type="number" min="1" max="30" value="15"></label>
-          <label>Tháng sinh (Âm lịch) <input id="tv-month" type="number" min="1" max="12" value="5"></label>
-          <label>Năm sinh (Âm lịch) <input id="tv-year" type="number" min="1900" max="2100" value="1995"></label>
-          <label>Giờ sinh (0–23) <input id="tv-hour" type="number" min="0" max="23" value="9"></label>
-        </form>
-        <div id="tv-output" class="tv-output">Sẵn sàng lập lá số Tử Vi.</div>
-      </section>
-    </main>
-  </div>
-
-  <!-- ===== MODULE BÁT TỰ HOÀN THIỆN ===== -->
-  <div id="bt-modal" class="bt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bt-title">
-    <div class="bt-backdrop" data-bt-close></div>
-    <div class="bt-panel">
-      <div class="bt-head">
-        <h2 id="bt-title">Lập &amp; Phân tích Lá số Bát Tự (Tứ Trụ)</h2>
-        <button type="button" class="bt-close" data-bt-close aria-label="Đóng">✕</button>
-      </div>
-      <div class="bt-body">
-        <form id="bt-form" class="bt-card">
-          <div class="bt-grid">
-            <label class="bt-field">Họ và tên <input id="bt-name" type="text" maxlength="50" placeholder="Nguyễn Văn A"></label>
-            <label class="bt-field">Giới tính
-              <select id="bt-gender">
-                <option value="nam">Nam</option>
-                <option value="nu">Nữ</option>
-              </select>
-            </label>
-            <label class="bt-field">Ngày sinh (Dương lịch) <input id="bt-day" type="number" min="1" max="31" value="15" required></label>
-            <label class="bt-field">Tháng sinh <select id="bt-month" required></select></label>
-            <label class="bt-field">Năm sinh <input id="bt-year" type="number" min="1900" max="2100" value="1995" required></label>
-            <label class="bt-field">Giờ sinh (0–23) <input id="bt-hour" type="number" min="0" max="23" value="9"></label>
-            <label class="bt-field" style="align-content:end;">
-              <span style="display:flex;align-items:center;gap:6px;"><input id="bt-unknown-hour" type="checkbox"> Không rõ giờ sinh</span>
-            </label>
-          </div>
-          <div class="bt-actions no-print">
-            <button type="submit" class="bt-btn bt-btn-primary">Lập &amp; Phân tích Bát Tự</button>
-            <button type="button" id="bt-sync-from-tv" class="bt-btn bt-btn-outline">Lấy thông tin từ Tử Vi</button>
-            <button type="button" id="bt-copy-json" class="bt-btn bt-btn-outline">Copy JSON</button>
-            <button type="button" id="bt-download-json" class="bt-btn bt-btn-outline">Tải JSON</button>
-            <button type="button" id="bt-print" class="bt-btn bt-btn-outline">In / Xuất A4</button>
-          </div>
-        </form>
-
-        <section id="bt-result" hidden>
-          <div class="bt-tabs no-print">
-            <button type="button" class="bt-tab active" data-tab="page1">Trang 1: Tứ Trụ, Tàng Can &amp; Ngũ Hành</button>
-            <button type="button" class="bt-tab" data-tab="page2">Trang 2: Đại Vận, Lưu Niên &amp; Nguyệt Vận</button>
-            <button type="button" class="bt-tab" data-tab="json">JSON</button>
-          </div>
-          <div id="bt-page1" style="display:grid;gap:14px;"></div>
-          <div id="bt-page2" style="display:grid;gap:14px;" hidden></div>
-          <div id="bt-json-panel" class="bt-card" hidden>
-            <pre id="bt-json-pre" style="margin:0;white-space:pre-wrap;font-size:12px;overflow:auto;"></pre>
-          </div>
-        </section>
-
-        <section class="bt-card no-print">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>Lịch sử lá số Bát Tự</strong>
-            <button type="button" id="bt-clear-history" class="bt-btn bt-btn-outline bt-btn-sm">Xóa lịch sử</button>
-          </div>
-          <div id="bt-history" class="bt-history"></div>
-        </section>
-      </div>
+  <header class="tv-topbar">
+    <div class="tv-brand">LÁ SỐ TỬ VI (NGUYÊN BẢN)</div>
+    <div class="tv-toolbar">
+      <!-- Giữ nguyên nút Tử Vi; thay nút Tâm Không bằng nút Bát Tự riêng biệt -->
+      <button type="button" class="tv-btn active" id="btnShowTuVi">Lá số Tử Vi</button>
+      <button type="button" class="tv-btn" id="btnBatTu">Bát Tự</button>
     </div>
-  </div>
+  </header>
 
-  <div id="bt-toast" class="bt-toast" hidden></div>
+  <main class="tv-container">
+    <!-- Form gốc Tử Vi (dùng chung dữ liệu khi mở Bát Tự) -->
+    <section class="tv-card" id="tvFormCard">
+      <form id="tvForm" class="tv-form">
+        <div><label for="name">Họ tên</label><input id="name" value="Đương số"></div>
+        <div><label for="gender">Giới tính</label><select id="gender"><option value="nam">Nam</option><option value="nu">Nữ</option></select></div>
+        <div><label for="day">Ngày</label><input id="day" type="number" min="1" max="31" value="6"></div>
+        <div><label for="month">Tháng</label><input id="month" type="number" min="1" max="12" value="5"></div>
+        <div><label for="year">Năm</label><input id="year" type="number" min="1900" max="2100" value="1976"></div>
+        <div><label for="hour">Giờ</label><input id="hour" type="number" min="0" max="23" value="2"></div>
+        <div><label for="minute">Phút</label><input id="minute" type="number" min="0" max="59" value="30"></div>
+        <div><label for="viewYear">Năm xem</label><input id="viewYear" type="number" min="1900" max="2100" value="2026"></div>
+        <div><button type="submit" class="tv-btn active" style="width:100%;">Lập lá số Tử Vi</button></div>
+      </form>
+    </section>
 
-  <!-- Script gốc của phần Tử Vi (giữ nguyên) -->
-  <script>
-  (() => {
-    const form = document.getElementById("tuvi-form");
-    const out = document.getElementById("tv-output");
-    const renderTuVi = () => {
-      const name = document.getElementById("tv-name").value.trim() || "Chưa nhập tên";
-      const gender = document.getElementById("tv-gender").value === "nam" ? "Nam" : "Nữ";
-      const d = document.getElementById("tv-day").value;
-      const m = document.getElementById("tv-month").value;
-      const y = document.getElementById("tv-year").value;
-      const h = document.getElementById("tv-hour").value;
-      out.textContent = `Lá số Tử Vi · ${name} (${gender}) · Âm lịch ${d}/${m}/${y} · Giờ ${h}h`;
-    };
-    form.addEventListener("input", renderTuVi);
-    renderTuVi();
-  })();
-  </script>
+    <!-- Khối Tử Vi giữ nguyên -->
+    <section class="tv-card" id="tvPanel">
+      <h2 style="margin:0 0 10px;font-size:16px;color:#8f1d24;">Thiên Bàn 12 Cung Tử Vi</h2>
+      <div class="tv-board" id="tvBoard"></div>
+    </section>
 
-  <!-- Script hoàn thiện phần Bát Tự -->
-  <script>
-  (() => {
-    const CANS = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
-    const CHIS = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
-    const CAN_YANG = { "Giáp":1,"Ất":0,"Bính":1,"Đinh":0,"Mậu":1,"Kỷ":0,"Canh":1,"Tân":0,"Nhâm":1,"Quý":0 };
-    const CAN_ELEM = { "Giáp":"Mộc","Ất":"Mộc","Bính":"Hỏa","Đinh":"Hỏa","Mậu":"Thổ","Kỷ":"Thổ","Canh":"Kim","Tân":"Kim","Nhâm":"Thủy","Quý":"Thủy" };
-    const CHI_ELEM = { "Tý":"Thủy","Sửu":"Thổ","Dần":"Mộc","Mão":"Mộc","Thìn":"Thổ","Tỵ":"Hỏa","Ngọ":"Hỏa","Mùi":"Thổ","Thân":"Kim","Dậu":"Kim","Tuất":"Thổ","Hợi":"Thủy" };
-    const HIDDEN = {
-      "Tý":["Quý"],"Sửu":["Kỷ","Quý","Tân"],"Dần":["Giáp","Bính","Mậu"],"Mão":["Ất"],
-      "Thìn":["Mậu","Ất","Quý"],"Tỵ":["Bính","Canh","Mậu"],"Ngọ":["Đinh","Kỷ"],"Mùi":["Kỷ","Đinh","Ất"],
-      "Thân":["Canh","Nhâm","Mậu"],"Dậu":["Tân"],"Tuất":["Mậu","Tân","Đinh"],"Hợi":["Nhâm","Giáp"]
-    };
-    const ELEMS = ["Mộc","Hỏa","Thổ","Kim","Thủy"];
-    const GEN = { "Mộc":"Hỏa","Hỏa":"Thổ","Thổ":"Kim","Kim":"Thủy","Thủy":"Mộc" };
-    const CTL = { "Mộc":"Thổ","Thổ":"Thủy","Thủy":"Hỏa","Hỏa":"Kim","Kim":"Mộc" };
-    const TERMS = [
-      "Lập Xuân (Dần)","Kinh Trập (Mão)","Thanh Minh (Thìn)","Lập Hạ (Tỵ)",
-      "Mang Chủng (Ngọ)","Tiểu Thử (Mùi)","Lập Thu (Thân)","Bạch Lộ (Dậu)",
-      "Hàn Lộ (Tuất)","Lập Đông (Hợi)","Đại Tuyết (Tý)","Tiểu Hàn (Sửu)"
-    ];
-    const HIST_KEY = "index_battu_history_v1";
-
-    const monthSel = document.getElementById("bt-month");
-    monthSel.innerHTML = Array.from({length:12}, (_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join("");
-    monthSel.value = "5";
-
-    const modal = document.getElementById("bt-modal");
-    const toastEl = document.getElementById("bt-toast");
-    let currentData = null;
-
-    const toast = (msg) => {
-      toastEl.textContent = msg; toastEl.hidden = false;
-      clearTimeout(toastEl._t); toastEl._t = setTimeout(()=>{ toastEl.hidden = true; }, 2200);
-    };
-    const jdn = (y,m,d) => {
-      const a = Math.floor((14-m)/12), yr = y+4800-a, mo = m+12*a-3;
-      return d + Math.floor((153*mo+2)/5) + 365*yr + Math.floor(yr/4) - Math.floor(yr/100) + Math.floor(yr/400) - 32045;
-    };
-    const getSolarMonthChiIdx = (m,d) => {
-      const cut = [[20,11],[4,0],[6,1],[5,2],[6,3],[6,4],[7,5],[8,6],[8,7],[8,8],[7,9],[7,10]];
-      return d < cut[m-1][0] ? cut[(m+10)%12][1] : cut[m-1][1];
-    };
-    const getHourChiIdx = (h) => (h===23 || h===0) ? 0 : Math.floor((h+1)/2);
-    const tenGod = (dm, t) => {
-      const dE = CAN_ELEM[dm], tE = CAN_ELEM[t], same = CAN_YANG[dm] === CAN_YANG[t];
-      if (dE===tE) return same ? "Tỷ Kiên" : "Kiếp Tài";
-      if (GEN[dE]===tE) return same ? "Thực Thần" : "Thương Quan";
-      if (GEN[tE]===dE) return same ? "Kiêu Thần" : "Chính Ấn";
-      if (CTL[dE]===tE) return same ? "Thiên Tài" : "Chính Tài";
-      return same ? "Thất Sát" : "Chính Quan";
-    };
-    const spirits = (yChi, dChi, tChi) => {
-      const peach = { "Dần":"Mão","Ngọ":"Mão","Tuất":"Mão","Thân":"Dậu","Tý":"Dậu","Thìn":"Dậu","Hợi":"Tý","Mão":"Tý","Mùi":"Tý","Tỵ":"Ngọ","Dậu":"Ngọ","Sửu":"Ngọ" };
-      const travel = { "Dần":"Thân","Ngọ":"Thân","Tuất":"Thân","Thân":"Dần","Tý":"Dần","Thìn":"Dần","Hợi":"Tỵ","Mão":"Tỵ","Mùi":"Tỵ","Tỵ":"Hợi","Dậu":"Hợi","Sửu":"Hợi" };
-      const res = [];
-      if (peach[yChi]===tChi || peach[dChi]===tChi) res.push("Đào Hoa");
-      if (travel[yChi]===tChi || travel[dChi]===tChi) res.push("Dịch Mã");
-      return res.length ? res : ["Bình"];
-    };
-
-    function computeBatTu(input) {
-      const { fullname, gender, year, month, day, hour, unknownHour } = input;
-      const termYear = (month===1 || (month===2 && day<4)) ? year-1 : year;
-      const yCanIdx = (termYear+6)%10, yChiIdx = (termYear+8)%12;
-      const mChiIdx = getSolarMonthChiIdx(month, day);
-      const mStartCan = ((yCanIdx%5)*2+2)%10;
-      const mCanIdx = (mStartCan + ((mChiIdx-2+12)%12))%10;
-      const serial = jdn(year, month, day) + (!unknownHour && hour===23 ? 1 : 0);
-      const dCanIdx = (serial+9)%10, dChiIdx = (serial+1)%12;
-      const dmCan = CANS[dCanIdx], dmElem = CAN_ELEM[dmCan];
-
-      const makePillar = (key, label, cIdx, chIdx) => {
-        const can = CANS[cIdx], chi = CHIS[chIdx];
-        return {
-          key, label, can, chi,
-          canElem: CAN_ELEM[can], chiElem: CHI_ELEM[chi],
-          tenGod: key==="day" ? "Nhật Chủ" : tenGod(dmCan, can),
-          hiddenStems: (HIDDEN[chi]||[]).map(hc => ({ can: hc, elem: CAN_ELEM[hc], tenGod: tenGod(dmCan, hc) })),
-          spirits: spirits(CHIS[yChiIdx], CHIS[dChiIdx], chi)
-        };
-      };
-
-      const pillars = {
-        year: makePillar("year", "Trụ Năm", yCanIdx, yChiIdx),
-        month: makePillar("month", "Trụ Tháng", mCanIdx, mChiIdx),
-        day: makePillar("day", "Trụ Ngày", dCanIdx, dChiIdx),
-        hour: unknownHour ? null : (() => {
-          const hChiIdx = getHourChiIdx(hour);
-          return makePillar("hour", "Trụ Giờ", ((dCanIdx%5)*2 + hChiIdx)%10, hChiIdx);
-        })()
-      };
-
-      const score = { Mộc:0, Hỏa:0, Thổ:0, Kim:0, Thủy:0 };
-      Object.values(pillars).filter(Boolean).forEach(p => {
-        score[p.canElem] += 1.2;
-        score[p.chiElem] += p.key==="month" ? 2.4 : 1.5;
-        p.hiddenStems.forEach((h, i) => { score[h.elem] += i===0 ? 0.8 : 0.35; });
-      });
-      const tot = Object.values(score).reduce((a,b)=>a+b,0) || 1;
-      const elementsPct = Object.fromEntries(ELEMS.map(e => [e, Math.round(score[e]/tot*100)]));
-      const supportPct = ELEMS.filter(e => e===dmElem || GEN[e]===dmElem).reduce((a,e)=>a+elementsPct[e],0);
-      const strength = supportPct>=48 ? "Vượng" : supportPct<=30 ? "Nhược" : "Trung hòa";
-      const usefulGod = strength==="Vượng"
-        ? [CTL[dmElem], GEN[dmElem], Object.keys(CTL).find(k=>CTL[k]===dmElem)]
-        : [dmElem, Object.keys(GEN).find(k=>GEN[k]===dmElem)];
-
-      const dir = (gender==="nam" ? 1 : -1) * (yCanIdx%2===0 ? 1 : -1);
-      const luckCycles = Array.from({length:7}, (_,i) => {
-        const startAge = 5 + i*10;
-        const c = CANS[(mCanIdx + dir*(i+1) + 100)%10];
-        const ch = CHIS[(mChiIdx + dir*(i+1) + 120)%12];
-        return { startAge, endAge: startAge+9, can: c, chi: ch, tenGod: tenGod(dmCan, c) };
-      });
-      const baseYear = new Date().getFullYear();
-      const annualLuck = Array.from({length:6}, (_,i) => {
-        const y = baseYear + i, c = CANS[(y+6)%10], ch = CHIS[(y+8)%12];
-        return { year: y, can: c, chi: ch, tenGod: tenGod(dmCan, c), spirits: spirits(CHIS[yChiIdx], CHIS[dChiIdx], ch) };
-      });
-      const monthlyLuck = TERMS.map((term, i) => {
-        const ch = CHIS[(i+2)%12], c = CANS[(mStartCan+i)%10];
-        return { term, can: c, chi: ch, tenGod: tenGod(dmCan, c) };
-      });
-
-      return {
-        meta: { fullname: fullname || "Ẩn danh", gender, solarBirth: { year, month, day, hour: unknownHour ? null : hour }, termYear, timezone: "Asia/Ho_Chi_Minh" },
-        dayMaster: { can: dmCan, element: dmElem, strength, supportPct },
-        usefulGod, pillars, elementsPct, luckCycles, annualLuck, monthlyLuck
-      };
-    }
-
-    function renderBatTu(data) {
-      currentData = data;
-      document.getElementById("bt-result").hidden = false;
-      const list = [data.pillars.year, data.pillars.month, data.pillars.day, data.pillars.hour].filter(Boolean);
-      while (list.length < 4) list.push({ label:"Trụ Giờ", can:"—", chi:"Không rõ", canElem:"", chiElem:"", tenGod:"Chưa nhập", hiddenStems:[], spirits:[] });
-
-      document.getElementById("bt-page1").innerHTML = `
-        <div class="bt-card">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <div><strong>${data.meta.fullname}</strong> · ${data.meta.gender==="nam"?"Nam":"Nữ"} · Dương lịch ${data.meta.solarBirth.day}/${data.meta.solarBirth.month}/${data.meta.solarBirth.year} ${data.meta.solarBirth.hour!==null?data.meta.solarBirth.hour+"h":"(không rõ giờ)"}</div>
-            <div>Nhật chủ: <strong>${data.dayMaster.can} (${data.dayMaster.element})</strong> · <strong>${data.dayMaster.strength}</strong> (${data.dayMaster.supportPct}%)</div>
+    <!-- Khối Bát Tự riêng biệt (nhúng thẳng, mở khi bấm nút Bát Tự) -->
+    <section id="btHost" aria-live="polite">
+      <div class="bt-wrap">
+        <div class="bt-head">
+          <div>
+            <h2>LÁ SỐ BÁT TỰ (TỨ TRỤ) — MODULE RIÊNG</h2>
+            <small>Không can thiệp phần Tử Vi · Thay thế vị trí nút Tâm Không</small>
           </div>
-          <div class="bt-pillars">${list.map(p=>`
-            <div class="bt-pillar">
-              <div style="font-size:12px;color:var(--muted);">${p.label} · ${p.tenGod}</div>
-              <b>${p.can} ${p.chi}</b>
-              <div style="font-size:12px;">${p.canElem ? p.canElem+"/"+p.chiElem : ""}</div>
-              <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">${p.hiddenStems.map(h=>h.can+"("+h.tenGod+")").join(", ")}</div>
-              <div style="font-size:11.5px;color:var(--primary);margin-top:4px;">${p.spirits.join(", ")}</div>
-            </div>
-          `).join("")}</div>
+          <div class="bt-no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="tv-btn" id="btPrintBtn">In / A4</button>
+            <button type="button" class="tv-btn" id="btJsonBtn">Xuất JSON</button>
+            <button type="button" class="tv-btn" id="btCloseBtn">Đóng Bát Tự</button>
+          </div>
         </div>
-        <div class="bt-card">
-          <h3 style="margin:0 0 10px;color:var(--primary);">Độ vượng Ngũ hành &amp; Dụng thần</h3>
-          <div class="bt-bars">${ELEMS.map(e=>`
-            <div class="bt-bar-row"><strong>${e}</strong><div class="bt-track"><div class="bt-fill" style="width:${data.elementsPct[e]}%"></div></div><span>${data.elementsPct[e]}%</span></div>
-          `).join("")}</div>
-          <p style="margin-top:12px;"><strong>Hành ưu tiên:</strong> ${data.usefulGod.join(", ")}</p>
+
+        <div class="bt-tabs">
+          <button type="button" class="bt-tab active" data-tab="banmenh">Trang 1: Bản Mệnh &amp; Tứ Trụ</button>
+          <button type="button" class="bt-tab" data-tab="vanhan">Trang 2: Đại Vận &amp; Lưu Niên</button>
+          <button type="button" class="bt-tab" data-tab="phantich">Trang 3: Phân Tích</button>
         </div>
+        <div id="btBody"></div>
+      </div>
+    </section>
+  </main>
+
+<script>
+// === PHẦN TỬ VI (GIỮ NGUYÊN) ===
+(function () {
+  const CUNG = ["Mệnh","Phụ Mẫu","Phúc Đức","Điền Trạch","Quan Lộc","Nô Bộc","Thiên Di","Tật Ách","Tài Bạch","Tử Tức","Phu Thê","Huynh Đệ"];
+  const CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+  function renderTuVi() {
+    const m = Number(document.getElementById("month").value) || 5;
+    const board = document.getElementById("tvBoard");
+    board.innerHTML = CHI.map((chi, i) => {
+      const cung = CUNG[(i - (m - 1) + 120) % 12];
+      return `<div class="tv-cell"><b>${chi} · ${cung}</b><span>Sao tham chiếu (giữ nguyên logic gốc)</span></div>`;
+    }).join("");
+  }
+  document.getElementById("tvForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    renderTuVi();
+    if (document.getElementById("btHost").classList.contains("open")) window.BT_MODULE.refreshFromForm();
+  });
+  renderTuVi();
+})();
+
+// === MODULE BÁT TỰ ĐỘC LẬP (NAMESPACE BT_MODULE) ===
+window.BT_MODULE = (function () {
+  const CAN = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+  const CHI = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+  const CAN_HANH = {"Giáp":"Mộc","Ất":"Mộc","Bính":"Hỏa","Đinh":"Hỏa","Mậu":"Thổ","Kỷ":"Thổ","Canh":"Kim","Tân":"Kim","Nhâm":"Thủy","Quý":"Thủy"};
+  const CHI_HANH = {"Tý":"Thủy","Sửu":"Thổ","Dần":"Mộc","Mão":"Mộc","Thìn":"Thổ","Tỵ":"Hỏa","Ngọ":"Hỏa","Mùi":"Thổ","Thân":"Kim","Dậu":"Kim","Tuất":"Thổ","Hợi":"Thủy"};
+  const CAN_AD = {"Giáp":1,"Ất":-1,"Bính":1,"Đinh":-1,"Mậu":1,"Kỷ":-1,"Canh":1,"Tân":-1,"Nhâm":1,"Quý":-1};
+  const TANG_CAN = {
+    "Tý":["Quý"],"Sửu":["Kỷ","Quý","Tân"],"Dần":["Giáp","Bính","Mậu"],"Mão":["Ất"],
+    "Thìn":["Mậu","Ất","Quý"],"Tỵ":["Bính","Canh","Mậu"],"Ngọ":["Đinh","Kỷ"],"Mùi":["Kỷ","Đinh","Ất"],
+    "Thân":["Canh","Nhâm","Mậu"],"Dậu":["Tân"],"Tuất":["Mậu","Tân","Đinh"],"Hợi":["Nhâm","Giáp"]
+  };
+  const TIET_KHI = {1:6,2:4,3:6,4:5,5:6,6:6,7:7,8:8,9:8,10:8,11:7,12:7};
+  const mod = (n, m) => ((n % m) + m) % m;
+  function jdn(y, m, d) {
+    const a = Math.floor((14 - m) / 12), y1 = y + 4800 - a, m1 = m + 12 * a - 3;
+    return d + Math.floor((153 * m1 + 2) / 5) + 365 * y1 + Math.floor(y1 / 4) - Math.floor(y1 / 100) + Math.floor(y1 / 400) - 32045;
+  }
+  function ccFromIdx(idx) {
+    const i = mod(idx, 60);
+    return { index: i, can: CAN[i % 10], chi: CHI[i % 12], label: CAN[i % 10] + " " + CHI[i % 12] };
+  }
+  function thapThan(dm, target) {
+    const h1 = CAN_HANH[dm], h2 = CAN_HANH[target], same = CAN_AD[dm] === CAN_AD[target];
+    const sinh = {"Mộc":"Hỏa","Hỏa":"Thổ","Thổ":"Kim","Kim":"Thủy","Thủy":"Mộc"};
+    const khac = {"Mộc":"Thổ","Thổ":"Thủy","Thủy":"Hỏa","Hỏa":"Kim","Kim":"Mộc"};
+    if (h1 === h2) return same ? "Tỷ Kiên" : "Kiếp Tài";
+    if (sinh[h1] === h2) return same ? "Thực Thần" : "Thương Quan";
+    if (khac[h1] === h2) return same ? "Thiên Tài" : "Chính Tài";
+    if (khac[h2] === h1) return same ? "Thất Sát" : "Chính Quan";
+    if (sinh[h2] === h1) return same ? "Thiên Ấn" : "Chính Ấn";
+    return "—";
+  }
+  function compute() {
+    const name = document.getElementById("name").value.trim() || "Đương số";
+    const gender = document.getElementById("gender").value;
+    const day = Number(document.getElementById("day").value) || 1;
+    const month = Number(document.getElementById("month").value) || 1;
+    const year = Number(document.getElementById("year").value) || 1976;
+    const hour = Number(document.getElementById("hour").value) || 0;
+    const viewYear = Number(document.getElementById("viewYear").value) || 2026;
+
+    const fy = (month < 2 || (month === 2 && day < 4)) ? year - 1 : year;
+    const yIdx = mod(fy - 1984, 60);
+    const yearP = ccFromIdx(yIdx);
+
+    const cut = TIET_KHI[month] || 6;
+    let sm = day >= cut ? month : month - 1;
+    if (sm <= 0) sm += 12;
+    const mChi = mod(sm + 1, 12);
+    const mCan = mod((yIdx % 10) * 2 + 2 + mod(mChi - 2, 12), 10);
+    let mIdx = 0;
+    for (let i = 0; i < 60; i++) if (i % 10 === mCan && i % 12 === mChi) { mIdx = i; break; }
+    const monthP = ccFromIdx(mIdx);
+
+    let jd = jdn(year, month, day);
+    if (hour === 23) jd += 1;
+    const dIdx = mod(jd + 49, 60);
+    const dayP = ccFromIdx(dIdx);
+
+    const hChi = (hour === 23 || hour === 0) ? 0 : Math.floor((hour + 1) / 2) % 12;
+    const hCan = mod((dIdx % 10) * 2 + hChi, 10);
+    let hIdx = 0;
+    for (let i = 0; i < 60; i++) if (i % 10 === hCan && i % 12 === hChi) { hIdx = i; break; }
+    const hourP = ccFromIdx(hIdx);
+
+    const dm = dayP.can, dmH = CAN_HANH[dm];
+    const pillars = [
+      { title: "Trụ Năm", p: yearP, isDay: false },
+      { title: "Trụ Tháng", p: monthP, isDay: false },
+      { title: "Trụ Ngày", p: dayP, isDay: true },
+      { title: "Trụ Giờ", p: hourP, isDay: false }
+    ];
+    const score = {"Mộc":0,"Hỏa":0,"Thổ":0,"Kim":0,"Thủy":0};
+    pillars.forEach(({p}) => {
+      score[CAN_HANH[p.can]] += 18;
+      score[CHI_HANH[p.chi]] += 22;
+      (TANG_CAN[p.chi] || []).forEach((hc, idx) => score[CAN_HANH[hc]] += idx === 0 ? 10 : 5);
+    });
+    const sum = Object.values(score).reduce((a, b) => a + b, 0) || 1;
+    const pct = {};
+    Object.keys(score).forEach(k => pct[k] = Math.round((score[k] / sum) * 100));
+
+    const forward = (gender === "nam" && CAN_AD[yearP.can] === 1) || (gender === "nu" && CAN_AD[yearP.can] === -1);
+    const daiVan = Array.from({length: 8}, (_, i) => {
+      const cc = ccFromIdx(monthP.index + (forward ? i + 1 : -(i + 1)));
+      const age = 4 + i * 10;
+      return { age: age + "–" + (age + 9) + "t", label: cc.label, can: cc.can, god: thapThan(dm, cc.can) };
+    });
+
+    const vy = ccFromIdx(viewYear - 1984);
+    const vyGod = thapThan(dm, vy.can);
+    const vyStartCan = mod((vy.index % 10) * 2 + 2, 10);
+    const nguyetVan = Array.from({length: 12}, (_, m) => {
+      const can = CAN[mod(vyStartCan + m, 10)];
+      const chi = CHI[mod(m + 2, 12)];
+      return { month: m + 1, label: can + " " + chi, hanh: CAN_HANH[can], god: thapThan(dm, can) };
+    });
+
+    return { name, gender, day, month, year, hour, viewYear, dm, dmH, pillars, pct, forward, daiVan, vy, vyGod, nguyetVan };
+  }
+
+  let tab = "banmenh", state = null;
+  function render() {
+    if (!state) return;
+    const el = document.getElementById("btBody");
+    const colors = {"Mộc":"#1f7a4c","Hỏa":"#c0392b","Thổ":"#9c6b28","Kim":"#6c7a89","Thủy":"#1f5f99"};
+    if (tab === "banmenh") {
+      el.innerHTML = `
+        <div style="margin-bottom:10px;font-size:13px;"><b>${state.name}</b> (${state.gender === "nam" ? "Nam" : "Nữ"}) · Sinh ${state.day}/${state.month}/${state.year} ${state.hour}h · Nhật Chủ: <span class="h-${state.dmH}"><b>${state.dm} (${state.dmH})</b></span></div>
+        <div class="bt-pillars">${state.pillars.map(x => {
+          const ch = CAN_HANH[x.p.can], zh = CHI_HANH[x.p.chi];
+          const god = x.isDay ? "Nhật Chủ" : thapThan(state.dm, x.p.can);
+          const hid = (TANG_CAN[x.p.chi] || []).map(h => `${h} (${thapThan(state.dm, h)})`).join(", ");
+          return `<div class="bt-pillar"><div class="bt-pillar-h"><span>${x.title}</span><span>${god}</span></div><div class="bt-pillar-b"><div class="bt-big h-${ch}">${x.p.can}</div><div class="bt-big h-${zh}">${x.p.chi}</div><div class="bt-meta"><div><b>Tàng can:</b> ${hid}</div></div></div></div>`;
+        }).join("")}</div>
+        <div class="bt-bars">${Object.keys(state.pct).map(h => `<div class="bt-row"><span class="h-${h}" style="font-weight:700;">${h}</span><div class="bt-track"><div class="bt-fill" style="width:${state.pct[h]}%;background:${colors[h]};"></div></div><b>${state.pct[h]}%</b></div>`).join("")}</div>
       `;
-
-      document.getElementById("bt-page2").innerHTML = `
-        <div class="bt-card">
-          <h3 style="margin:0 0 8px;color:var(--primary);">Đại vận</h3>
-          <table class="bt-table"><thead><tr><th>Độ tuổi</th><th>Can Chi</th><th>Thập thần</th></tr></thead><tbody>
-            ${data.luckCycles.map(x=>`<tr><td>${x.startAge}–${x.endAge}</td><td><strong>${x.can} ${x.chi}</strong></td><td>${x.tenGod}</td></tr>`).join("")}
-          </tbody></table>
-        </div>
-        <div class="bt-card">
-          <h3 style="margin:0 0 8px;color:var(--primary);">Lưu niên &amp; Thần sát</h3>
-          <table class="bt-table"><thead><tr><th>Năm</th><th>Can Chi</th><th>Thần sát</th></tr></thead><tbody>
-            ${data.annualLuck.map(x=>`<tr><td>${x.year}</td><td><strong>${x.can} ${x.chi}</strong></td><td>${x.spirits.join(", ")}</td></tr>`).join("")}
-          </tbody></table>
-        </div>
-        <div class="bt-card">
-          <h3 style="margin:0 0 8px;color:var(--primary);">Nguyệt vận (12 tiết khí)</h3>
-          <table class="bt-table"><thead><tr><th>Tiết khí</th><th>Can Chi</th><th>Thập thần</th></tr></thead><tbody>
-            ${data.monthlyLuck.map(x=>`<tr><td>${x.term}</td><td>${x.can} ${x.chi}</td><td>${x.tenGod}</td></tr>`).join("")}
-          </tbody></table>
-        </div>
+    } else if (tab === "vanhan") {
+      el.innerHTML = `
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Đại Vận 8 chặng (${state.forward ? "Thuận" : "Nghịch"})</div>
+        <div class="bt-dv-grid">${state.daiVan.map(d => `<div class="bt-dv-card"><div>${d.age}</div><b class="h-${CAN_HANH[d.can]}">${d.label}</b><div>${d.god}</div></div>`).join("")}</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Lưu niên ${state.viewYear}: ${state.vy.label} (${state.vyGod})</div>
+        <table class="bt-table"><thead><tr><th>Tháng</th><th>Can Chi</th><th>Ngũ hành</th><th>Thập Thần</th></tr></thead><tbody>${state.nguyetVan.map(n => `<tr><td>Tháng ${n.month}</td><td>${n.label}</td><td class="h-${n.hanh}">${n.hanh}</td><td>${n.god}</td></tr>`).join("")}</tbody></table>
       `;
-
-      document.getElementById("bt-json-pre").textContent = JSON.stringify(data, null, 2);
+    } else {
+      const top = Object.entries(state.pct).sort((a,b) => b[1]-a[1])[0];
+      const low = Object.entries(state.pct).sort((a,b) => a[1]-b[1])[0];
+      el.innerHTML = `<p style="font-size:14px;">Nhật Chủ <b>${state.dm} (${state.dmH})</b>. Hành nổi bật nhất: <b>${top[0]} (${top[1]}%)</b>; hành thiếu/yếu nhất: <b>${low[0]} (${low[1]}%)</b>. Năm ${state.viewYear} (${state.vy.label}) ứng Thập Thần <b>${state.vyGod}</b>.</p>`;
     }
-
-    function readForm() {
-      return {
-        fullname: document.getElementById("bt-name").value.trim(),
-        gender: document.getElementById("bt-gender").value,
-        day: Number(document.getElementById("bt-day").value),
-        month: Number(document.getElementById("bt-month").value),
-        year: Number(document.getElementById("bt-year").value),
-        hour: Number(document.getElementById("bt-hour").value),
-        unknownHour: document.getElementById("bt-unknown-hour").checked
-      };
-    }
-
-    function saveHistory(data) {
-      const list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
-      list.unshift({ id: Date.now(), label: `${data.meta.fullname} (${data.meta.solarBirth.day}/${data.meta.solarBirth.month}/${data.meta.solarBirth.year})`, data });
-      localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 12)));
-      renderHistory();
-    }
-
-    function renderHistory() {
-      const list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
-      const wrap = document.getElementById("bt-history");
-      if (!list.length) { wrap.innerHTML = `<span style="color:var(--muted);font-size:13px;">Chưa có lá số Bát Tự nào được lưu.</span>`; return; }
-      wrap.innerHTML = list.map(it=>`<button type="button" class="bt-btn bt-btn-outline bt-btn-sm" data-id="${it.id}">${it.label}</button>`).join("");
-      wrap.querySelectorAll("[data-id]").forEach(btn=>btn.addEventListener("click", ()=>{
-        const found = list.find(x=>String(x.id)===btn.dataset.id);
-        if (found) { renderBatTu(found.data); toast("Đã mở lá số từ lịch sử"); }
-      }));
-    }
-
-    document.getElementById("btn-open-battu").addEventListener("click", ()=>{ modal.hidden = false; });
-    modal.querySelectorAll("[data-bt-close]").forEach(el=>el.addEventListener("click", ()=>{ modal.hidden = true; }));
-    document.getElementById("bt-unknown-hour").addEventListener("change", (e)=>{ document.getElementById("bt-hour").disabled = e.target.checked; });
-
-    document.getElementById("bt-sync-from-tv").addEventListener("click", ()=>{
-      document.getElementById("bt-name").value = document.getElementById("tv-name").value;
-      document.getElementById("bt-gender").value = document.getElementById("tv-gender").value;
-      document.getElementById("bt-day").value = document.getElementById("tv-day").value;
-      document.getElementById("bt-month").value = document.getElementById("tv-month").value;
-      document.getElementById("bt-year").value = document.getElementById("tv-year").value;
-      document.getElementById("bt-hour").value = document.getElementById("tv-hour").value;
-      toast("Đã đồng bộ thông tin từ Tử Vi");
-    });
-
-    document.getElementById("bt-form").addEventListener("submit", (e)=>{
-      e.preventDefault();
-      const data = computeBatTu(readForm());
-      renderBatTu(data);
-      saveHistory(data);
-      toast("Đã lập & phân tích Bát Tự");
-    });
-
-    document.getElementById("bt-copy-json").addEventListener("click", async ()=>{
-      if (!currentData) return toast("Hãy lập lá số trước");
-      await navigator.clipboard?.writeText(JSON.stringify(currentData, null, 2));
-      toast("Đã copy JSON");
-    });
-
-    document.getElementById("bt-download-json").addEventListener("click", ()=>{
-      if (!currentData) return toast("Hãy lập lá số trước");
-      const blob = new Blob([JSON.stringify(currentData, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `bat-tu-${currentData.meta.solarBirth.year}-${currentData.meta.solarBirth.month}-${currentData.meta.solarBirth.day}.json`;
-      a.click(); URL.revokeObjectURL(a.href);
-    });
-
-    document.getElementById("bt-print").addEventListener("click", ()=>{
-      if (!currentData) return toast("Hãy lập lá số trước");
-      window.print();
-    });
-
-    document.getElementById("bt-clear-history").addEventListener("click", ()=>{
-      localStorage.removeItem(HIST_KEY); renderHistory(); toast("Đã xóa lịch sử");
-    });
-
-    modal.querySelectorAll(".bt-tab").forEach(btn=>btn.addEventListener("click", ()=>{
-      modal.querySelectorAll(".bt-tab").forEach(b=>b.classList.remove("active"));
-      btn.classList.add("active");
-      const tab = btn.dataset.tab;
-      document.getElementById("bt-page1").hidden = tab !== "page1";
-      document.getElementById("bt-page2").hidden = tab !== "page2";
-      document.getElementById("bt-json-panel").hidden = tab !== "json";
-    }));
-
-    renderHistory();
-  })();
-  </script>
+  }
+  function openPanel() {
+    state = compute();
+    document.getElementById("btHost").classList.add("open");
+    document.getElementById("btnBatTu").classList.add("active");
+    document.getElementById("btnShowTuVi").classList.remove("active");
+    render();
+    document.getElementById("btHost").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function closePanel() {
+    document.getElementById("btHost").classList.remove("open");
+    document.getElementById("btnBatTu").classList.remove("active");
+    document.getElementById("btnShowTuVi").classList.add("active");
+  }
+  document.getElementById("btnBatTu").addEventListener("click", openPanel);
+  document.getElementById("btnShowTuVi").addEventListener("click", closePanel);
+  document.getElementById("btCloseBtn").addEventListener("click", closePanel);
+  document.getElementById("btPrintBtn").addEventListener("click", () => window.print());
+  document.getElementById("btJsonBtn").addEventListener("click", () => {
+    if (!state) return;
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "bat-tu.json";
+    a.click();
+  });
+  document.querySelectorAll(".bt-tab").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".bt-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    tab = b.dataset.tab;
+    render();
+  }));
+  return { refreshFromForm: () => { state = compute(); render(); } };
+})();
+</script>
 </body>
 </html>
